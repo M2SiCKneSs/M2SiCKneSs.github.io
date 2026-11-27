@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>רכב שקוף – בדיקת רכב לפי מספר רישוי</title>
+  <meta name="description" content="הקלידו מספר רכב וקבלו את כל המידע שהמדינה מפרסמת בחינם: מפרט, טסט, בעלויות, קילומטראז׳, ריקולים ועוד.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://data.gov.il">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='8' width='30' height='16' rx='3' fill='%23ffcc00' stroke='%23111' stroke-width='2'/%3E%3Crect x='1' y='8' width='7' height='16' rx='3' fill='%230038b8'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="./" aria-label="רכב שקוף – דף הבית">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">רכב<b>שקוף</b></span>
+      </a>
+      <nav class="topbar__nav">
+        <a href="#about">על המידע</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="החלפת מצב תצוגה">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="wrap hero__inner">
+        <h1>כל מה שהמדינה יודעת על הרכב.<br><span>בחינם, בשנייה.</span></h1>
+        <p class="hero__sub">הקלידו מספר רישוי וקבלו מפרט, טסט ורישיון, היסטוריית בעלויות, קילומטראז׳, ריקולים פתוחים ועוד, ישירות מהמאגרים הפתוחים של משרד התחבורה.</p>
+
+        <form class="search" id="searchForm" autocomplete="off" novalidate>
+          <label class="plate plate--input" for="plateInput">
+            <span class="plate__band" aria-hidden="true"><b>IL</b></span>
+            <input id="plateInput" name="plate" type="text" inputmode="numeric" dir="ltr"
+                   placeholder="12-345-67" maxlength="12" aria-label="מספר רכב" required>
+          </label>
+          <button class="btn btn--primary" type="submit" id="searchBtn">
+            <span>בדיקה</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.8 4.7 1.4-1.4-4.7-4.8A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill="currentColor"/></svg>
+          </button>
+        </form>
+        <p class="search__error" id="searchError" role="alert" hidden></p>
+
+        <div class="recent" id="recent" hidden>
+          <span class="recent__label">חיפושים אחרונים:</span>
+          <div class="recent__list" id="recentList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results wrap" id="results" aria-live="polite"></section>
+
+    <section class="about wrap" id="about">
+      <h2>מאיפה המידע?</h2>
+      <p>כל הנתונים באתר נמשכים בזמן אמת מ־<a href="https://data.gov.il" target="_blank" rel="noopener">data.gov.il</a>, פורטל המידע הממשלתי הפתוח. הדפדפן שלכם פונה ישירות למאגרים, ואנחנו לא שומרים שום מידע.</p>
+      <div class="about__grid">
+        <div class="about__item"><b>רישוי ומפרט</b><span>תוצר, דגם, שנה, צבע, שלדה, טסט ותוקף רישיון</span></div>
+        <div class="about__item"><b>מפרט דגם</b><span>מנוע, כוח סוס, הנעה, מערכות בטיחות, זיהום</span></div>
+        <div class="about__item"><b>היסטוריה</b><span>בעלויות קודמות, ק״מ בטסט, שינויי מבנה וצבע</span></div>
+        <div class="about__item"><b>ריקולים</b><span>קריאות שירות פתוחות שטרם בוצעו לרכב</span></div>
+        <div class="about__item"><b>סטטוס</b><span>פעיל, לא פעיל, ירד מהכביש, תג נכה, יבוא אישי</span></div>
+        <div class="about__item"><b>שוק</b><span>מחיר מחירון, יבואן, כמה רכבים כאלה על הכביש</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>המידע מוצג כפי שהוא מפורסם על ידי משרד התחבורה והבטיחות בדרכים ואינו מהווה תחליף לבדיקה במכון מורשה. ייתכנו עיכובים בעדכון המאגרים.</p>
+    </div>
+  </footer>
+
+  <template id="tplLoading">
+    <div class="loading">
+      <div class="skel skel--hero"></div>
+      <div class="grid">
+        <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+      </div>
+    </div>
+  </template>
+
+  <script src="datasets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
