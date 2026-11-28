@@ -49,6 +49,43 @@ lookups by model code and by recall ID.
 Every dataset's raw fields are also listed under **"כל הנתונים הגולמיים"** at the
 bottom of each result, with a link to the exact API query.
 
+## Paid official reports (optional)
+
+Each car's result page can offer two official reports that aren't in the open
+data, ordered and paid for on this site:
+
+| Report | Official source | Official fee | Site price |
+|---|---|---|---|
+| Pawns (דוח משכונות) | Pawns Registrar, Ministry of Justice | about 10–12 ₪ | 19 ₪ |
+| Insurance claims (דוח סליקה) | Insurance companies' clearing center | about 12 ₪ | 19 ₪ |
+
+How an order works:
+
+1. The customer ticks the reports, enters their name, email and optionally a
+   phone number, and agrees to the terms.
+2. The payment provider's page opens inside the order window (or the site
+   redirects to it). The provider emails you each order with its order number,
+   plate and reports.
+3. You order the official report and email the PDF to the customer. For the
+   insurance claims report, first email the customer for the registered owner's
+   ID number and consent: the clearing center requires both. The site doesn't
+   collect ID numbers, because it has no server to keep them safe.
+4. After paying, the customer returns to `?order=success`, which shows a
+   thank-you message.
+
+**Status:** payments aren't connected yet, so the section is hidden from visitors.
+To preview it, open any car with `?payments=preview`, for example
+`?payments=preview&plate=74110602`. The order form works there but stops before
+payment.
+
+**Going live:** edit `payments.js`. Add the provider's payment-page link as
+`checkoutUrl`, fill in your business details (Israeli consumer law requires them
+for online sales), have a lawyer review the draft terms in `orders.js`, then set
+`enabled: true`.
+
+Files: `payments.js` holds settings and prices; `orders.js` holds the reports
+card, order window and payment hand-off.
+
 ## Files
 
 - `index.html`: page structure.
@@ -56,6 +93,7 @@ bottom of each result, with a link to the exact API query.
 - `datasets.js`: dataset resource IDs and Hebrew field labels. Edit this file to add
   datasets or rename labels.
 - `app.js`: lookup, joins and rendering.
+- `payments.js`, `orders.js`: paid official reports. See above.
 
 ## Disclaimer
 

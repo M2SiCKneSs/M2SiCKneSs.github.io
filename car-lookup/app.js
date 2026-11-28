@@ -466,7 +466,8 @@
         <div class="tablewrap"><table>${rows}</table></div></details>`;
     }).join("");
 
-    results.innerHTML = `${callouts}${summary}<div class="grid">${cards.join("")}</div>
+    const paid = window.PaidReports && primarySrc ? window.PaidReports.html(plate) : "";
+    results.innerHTML = `${callouts}${summary}${paid}<div class="grid">${cards.join("")}</div>
       <section class="raw"><h2 style="font-size:20px;margin:28px 0 12px">כל הנתונים הגולמיים</h2>${raw}
       <p class="sources-note">נבדקו ${data.total} מאגרים של משרד התחבורה ב־data.gov.il.</p></section>`;
   }
